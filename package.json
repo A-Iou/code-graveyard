@@ -1,0 +1,13 @@
+{
+  "name": "code-graveyard",
+  "version": "1.0.0",
+  "description": "Scan a repo, visualize its dead code, TODOs and bugs as a haunted graveyard, with AI-written epitaphs. Built for Kiroween 2026 (Costume Contest).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "scan": "node -e "console.log(require('./scanner').scan(process.argv[1]||'.'))""
+  },
+  "license": "MIT",
+  "keywords": ["kiroween", "halloween", "dead-code", "visualization", "developer-tools", "ai"]
+}

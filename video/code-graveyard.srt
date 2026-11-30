@@ -1,0 +1,139 @@
+1
+00:00:00,000 --> 00:00:01,896
+Every codebase has ghosts.
+
+2
+00:00:01,896 --> 00:00:04,259
+Dead functions that no one calls.
+
+3
+00:00:04,259 --> 00:00:07,824
+T O D Os left behind by developers long gone.
+
+4
+00:00:07,824 --> 00:00:09,705
+Bugs that refuse to die.
+
+5
+00:00:09,705 --> 00:00:16,046
+Today I'm showing you Code Graveyard, a tool that digs them up and shows you where your code is really haunting you.
+
+6
+00:00:16,046 --> 00:00:19,543
+Code Graveyard is a static scanner disguised as a haunted house.
+
+7
+00:00:19,543 --> 00:00:24,847
+Point it at any repository, and it classifies the undead into four kinds of spirits.
+
+8
+00:00:24,847 --> 00:00:26,895
+Gravestones for dead code.
+
+9
+00:00:26,895 --> 00:00:30,207
+Wandering ghosts for T O D Os and fixmes.
+
+10
+00:00:30,207 --> 00:00:32,294
+Curses for thrown errors.
+
+11
+00:00:32,294 --> 00:00:36,397
+And leftover wisps for debug logs that someone forgot to remove.
+
+12
+00:00:36,397 --> 00:00:37,899
+Let's start with the demo.
+
+13
+00:00:37,899 --> 00:00:42,541
+I leave the path empty, which scans a deliberately rotten sample repository.
+
+14
+00:00:42,541 --> 00:00:48,227
+One click, summon the spirits, and look: the graveyard fills up with tombstones.
+
+15
+00:00:48,227 --> 00:00:52,749
+Twelve spirits found in three files, each one a real code smell.
+
+16
+00:00:52,749 --> 00:00:55,170
+But the real power shows with a bigger target.
+
+17
+00:00:55,170 --> 00:00:59,401
+Here I scan an actual project with five hundred and forty five files.
+
+18
+00:00:59,401 --> 00:01:03,743
+Code Graveyard finds over one thousand one hundred spirits in seconds.
+
+19
+00:01:03,743 --> 00:01:05,639
+This is not a toy demo.
+
+20
+00:01:05,639 --> 00:01:09,000
+It works on real, messy codebases.
+
+21
+00:01:09,000 --> 00:01:10,403
+Now the fun part.
+
+22
+00:01:10,403 --> 00:01:14,647
+Click any gravestone and ask the Necromancer of Code to write its epitaph.
+
+23
+00:01:14,647 --> 00:01:23,597
+Listen to this one: Here lies activity center dot j s, line one, a minified beast so densely packed that no mortal developer could ever hope to read it.
+
+24
+00:01:23,597 --> 00:01:28,171
+It lived fast, bundled hard, and died screaming in a single cryptic line.
+
+25
+00:01:28,171 --> 00:01:32,588
+This whole project was built spec first with Kiro IDE, in a single weekend.
+
+26
+00:01:32,588 --> 00:01:44,252
+The dot kiro directory holds requirements, design and task specs, hooks that keep the docs in sync, and steering rules that kept the horror theme and the zero dependency constraint consistent across every agent session.
+
+27
+00:01:44,252 --> 00:01:50,846
+Kiro turned a rough idea into a working scanner, an L L M pipeline, and a themed user interface.
+
+28
+00:01:50,846 --> 00:01:55,221
+Under the hood, it is pure Node dot j s with zero runtime dependencies.
+
+29
+00:01:55,221 --> 00:01:59,569
+The scanner uses fast heuristics, no heavy A S T parsing.
+
+30
+00:01:59,569 --> 00:02:07,625
+Epitaphs come from an OpenAI compatible endpoint, and if the free tier is rate limited, a local gateway fallback keeps the Necromancer speaking.
+
+31
+00:02:07,625 --> 00:02:12,096
+Without any A P I key, it still works with spooky canned lines.
+
+32
+00:02:12,096 --> 00:02:19,087
+Code Graveyard was built for Kiroween twenty twenty six, crossing Costume Contest, developer tools, and visualization.
+
+33
+00:02:19,087 --> 00:02:21,455
+It is open source under M I T.
+
+34
+00:02:21,455 --> 00:02:26,552
+So go ahead, point it at your own repo, and see what is really buried in your code.
+
+35
+00:02:26,552 --> 00:02:28,618
+The spirits are waiting.

@@ -1,0 +1,29 @@
+node_modules/
+.env
+*.log
+.DS_Store
+
+# Video production intermediates (keep only final deliverables)
+# Keep only ONE final video; ignore all other mp4 versions
+video/*.mp4
+!video/CODE-GRAVEYARD-SUBTITLES-V5.mp4
+
+video/seg_*.mp4
+video/sub_*.mp4
+video/fin_*.mp4
+video/v2_*.mp4
+video/sm_*.mp4
+video/al_*.mp4
+video/test*.mp4
+video/video-*.mp4
+video/screen-raw.mp4
+video/screen-sub.mp4
+video/*concat*.txt
+video/audio*.txt
+video/*.wav
+video/s???.wav
+video/0?_*.wav
+video/timeline.json
+video/sentences.json
+video/timings*.json
+video/scene-durations.txt

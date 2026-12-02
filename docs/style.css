@@ -53,3 +53,18 @@ button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
 footer { margin-top: 3rem; font-size: .85rem; color: #5a7a5a; }
 /* modal hidden must win over .modal display:flex (same specificity, later wins) */
 .modal.hidden { display: none; }
+
+.note {
+  margin: -.4rem 0 1.2rem;
+  font-size: .82rem;
+  color: #6a8a6a;
+  font-style: italic;
+  line-height: 1.6;
+}
+.note code {
+  background: rgba(40,80,40,.5);
+  padding: .1rem .35rem;
+  border-radius: 3px;
+  color: #9ce89c;
+  font-size: .8rem;
+}

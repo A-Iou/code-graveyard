@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Graveyard 🪦 Where dead code goes to rest</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="fog"></div>
+<main>
+  <h1>🪦 Code Graveyard</h1>
+  <p class="subtitle">Point it at a repository. See the spirits haunting your code.</p>
+
+  <div class="controls">
+    <button id="demoBtn" class="primary">🔍 Scan demo codebase</button>
+    <label class="upload">
+      <input type="file" id="fileInput" webkitdirectory directory multiple hidden>
+      📁 Or scan your own folder
+    </label>
+    <label class="upload">
+      <input type="file" id="zipInput" accept=".zip" hidden>
+      📦 Or upload a .zip
+    </label>
+  </div>
+
+  <div id="stats" class="stats hidden"></div>
+  <div id="graveyard" class="graveyard"></div>
+  <div id="loading" class="loading hidden">Digging graves<span class="dots">...</span></div>
+  <footer>
+    Made with 🦇 &amp; Kiro for Kiroween 2026 · Costume Contest ·
+    <a href="https://github.com/A-Iou/code-graveyard" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+</main>
+
+<div id="epitaphModal" class="modal hidden">
+  <div class="modal-content">
+    <button class="close" id="closeModal">✕</button>
+    <h2 id="epiTitle">Epitaph</h2>
+    <p id="epiText"></p>
+  </div>
+</div>
+
+<script src="demo-code.js"></script>
+<script src="scanner-browser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

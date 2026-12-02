@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=IM+Fell+English:ital@0;1&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% 30%, #1a2a1a 0%, #0a120a 55%, #000 100%);
+  color: #c8d8c8;
+  font-family: 'IM Fell English', Georgia, serif;
+  overflow-x: hidden;
+}
+.fog {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(ellipse at 20% 80%, rgba(80,140,80,.10), transparent 60%),
+              radial-gradient(ellipse at 80% 90%, rgba(60,100,140,.08), transparent 55%);
+  animation: drift 14s ease-in-out infinite alternate;
+}
+@keyframes drift { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
+main { position: relative; z-index: 2; max-width: 960px; margin: 0 auto; padding: 2.5rem 1.2rem; text-align: center; }
+h1 { font-family: 'Creepster', cursive; font-size: clamp(2.4rem, 7vw, 4rem); color: #7fd07f; text-shadow: 0 0 20px #2a7a2a, 2px 2px 0 #0a2a0a; }
+.subtitle { margin: .5rem 0 1.8rem; font-style: italic; color: #8aa88a; }
+.controls { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.controls input { flex: 1; min-width: 220px; max-width: 440px; padding: .8rem 1rem; background: #0d1a0d; border: 1px solid #3a6a3a; border-radius: 8px; color: #d8e8d8; font-family: inherit; font-size: 1rem; outline: none; }
+.controls input:focus { border-color: #7fd07f; box-shadow: 0 0 12px rgba(127,208,127,.3); }
+button { padding: .8rem 1.6rem; background: linear-gradient(135deg, #2a6a2a, #144014); color: #fff; border: 1px solid #7fd07f; border-radius: 24px; font-family: 'Creepster', cursive; font-size: 1.1rem; cursor: pointer; box-shadow: 0 0 16px rgba(80,180,80,.4); transition: transform .15s; }
+button:hover { transform: scale(1.04); }
+button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.stats { margin-bottom: 1.5rem; color: #9cc89c; font-style: italic; }
+.graveyard { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1rem; text-align: left; }
+.grave {
+  position: relative; padding: 1.2rem; background: rgba(15,30,15,.85);
+  border: 1px solid #3a5a3a; border-radius: 8px 8px 2px 2px;
+  cursor: pointer; transition: transform .15s, box-shadow .15s;
+  animation: rise .5s ease backwards;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+.grave:hover { transform: translateY(-4px); box-shadow: 0 6px 20px rgba(80,180,80,.25); }
+.grave .icon { font-size: 2rem; }
+.grave .label { font-family: 'Creepster', cursive; color: #9ce89c; margin: .5rem 0 .3rem; font-size: 1.1rem; word-break: break-all; }
+.grave .loc { font-size: .85rem; color: #6a8a6a; }
+.grave .snippet { margin-top: .5rem; font-size: .78rem; color: #7a9a7a; white-space: pre-wrap; word-break: break-all; max-height: 3em; overflow: hidden; }
+.grave.ghost .icon { filter: drop-shadow(0 0 8px #a8f0ff); }
+.grave.curse .icon { filter: drop-shadow(0 0 8px #ff6a6a); }
+.grave.tombstone .icon { filter: drop-shadow(0 0 8px #c0c0c0); }
+.grave.wisp .icon { filter: drop-shadow(0 0 8px #ffe08a); }
+.loading { margin-top: 1.5rem; color: #8aa88a; font-style: italic; }
+.dots { animation: blink 1s steps(4) infinite; }
+@keyframes blink { 0% { opacity: .2; } 100% { opacity: 1; } }
+.hidden { display: none; }
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.8); z-index: 20; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.modal-content { position: relative; max-width: 560px; width: 100%; padding: 2rem; background: #0f1a0f; border: 1px solid #5a8a5a; border-radius: 10px; box-shadow: 0 0 40px rgba(80,180,80,.3); }
+.modal-content h2 { font-family: 'Creepster', cursive; color: #7fd07f; margin-bottom: 1rem; }
+.modal-content p { line-height: 1.7; font-size: 1.1rem; }
+.close { position: absolute; top: .6rem; right: .8rem; padding: .3rem .6rem; font-size: 1rem; }
+footer { margin-top: 3rem; font-size: .85rem; color: #5a7a5a; }
+/* modal hidden must win over .modal display:flex (same specificity, later wins) */
+.modal.hidden { display: none; }
